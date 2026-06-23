@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="da">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Myggestop — Forhåndsvisning</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--blue:#1b8de0;--bluedark:#0f5fa6;--green:#5cc524;--greendark:#3f9c12;--ink:#0d1b2a;--ink2:#16263a;--mist:#f5f8fb;--line:#e4ebf2}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter,system-ui,sans-serif;color:var(--ink2);background:#fff;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:Sora,Inter,sans-serif;color:var(--ink);letter-spacing:-.02em}
+a{text-decoration:none;color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+.btn{display:inline-flex;align-items:center;gap:8px;border-radius:999px;padding:13px 26px;font-weight:600;font-size:14px;cursor:pointer;border:none;transition:.2s}
+.btn-primary{background:linear-gradient(135deg,var(--blue),var(--bluedark));color:#fff;box-shadow:0 12px 40px -10px rgba(27,141,224,.5)}
+.btn-primary:hover{transform:translateY(-2px)}
+.btn-green{background:linear-gradient(135deg,var(--green),var(--greendark));color:#fff}
+.btn-green:hover{transform:translateY(-2px)}
+.btn-ghost{background:#fff;border:1px solid var(--line);color:var(--ink)}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;background:rgba(27,141,224,.1);color:var(--bluedark);font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.08em;padding:6px 14px;border-radius:999px}
+/* header */
+header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.85);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:78px}
+.logo{font-family:Sora;font-weight:800;font-size:26px;letter-spacing:-.5px}
+.logo .g{color:var(--green)}
+.menu{display:flex;gap:6px}
+.menu a{padding:8px 14px;border-radius:999px;font-size:14px;font-weight:500;color:var(--ink2)}
+.menu a:hover{background:var(--mist);color:var(--blue)}
+.menu a.active{background:rgba(27,141,224,.1);color:var(--bluedark)}
+@media(max-width:880px){.menu{display:none}}
+/* hero */
+.hero{background:radial-gradient(1100px 480px at 80% -10%,rgba(27,141,224,.18),transparent 60%),radial-gradient(800px 480px at 0% 10%,rgba(92,197,36,.14),transparent 55%)}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center;padding:72px 0}
+@media(max-width:880px){.hero-grid{grid-template-columns:1fr;padding:44px 0}}
+.hero h1{font-size:54px;line-height:1.08;margin:18px 0}
+@media(max-width:880px){.hero h1{font-size:36px}}
+.hero p.sub{font-size:19px;color:rgba(22,38,58,.8);max-width:560px;line-height:1.6}
+.cta-row{display:flex;gap:12px;margin-top:30px;flex-wrap:wrap}
+.usps{display:flex;flex-wrap:wrap;gap:8px 24px;margin-top:30px;list-style:none}
+.usps li{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:500}
+.tick{display:grid;place-items:center;width:20px;height:20px;border-radius:999px;background:rgba(92,197,36,.15);color:var(--greendark);font-size:12px}
+.hero-art{position:relative;border-radius:32px;border:1px solid rgba(255,255,255,.6);background:rgba(255,255,255,.6);padding:12px;box-shadow:0 30px 80px -30px rgba(13,27,42,.3)}
+.hero-art .frame{aspect-ratio:4/3;border-radius:24px;overflow:hidden;background:linear-gradient(135deg,var(--ink),var(--ink2));position:relative}
+.badge{position:absolute;left:16px;bottom:16px;background:rgba(255,255,255,.96);border-radius:12px;padding:10px 16px;box-shadow:0 8px 24px -8px rgba(13,27,42,.3)}
+.badge small{color:var(--bluedark);font-weight:600;text-transform:uppercase;font-size:11px;letter-spacing:.05em}
+.badge b{display:block;color:var(--ink)}
+/* sections */
+.section{padding:80px 0}
+.center{text-align:center;max-width:640px;margin:0 auto}
+h2.title{font-size:38px;margin:14px 0}
+.lead{font-size:18px;color:rgba(22,38,58,.75);line-height:1.6}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:48px}
+.grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:24px;margin-top:48px}
+@media(max-width:880px){.grid3,.grid2{grid-template-columns:1fr}}
+.card{border:1px solid var(--line);background:#fff;border-radius:20px;box-shadow:0 4px 24px -8px rgba(13,27,42,.1);padding:26px;transition:.25s}
+.card:hover{transform:translateY(-4px);box-shadow:0 20px 50px -16px rgba(13,27,42,.2)}
+.ico{display:grid;place-items:center;width:48px;height:48px;border-radius:14px;background:linear-gradient(135deg,var(--blue),var(--bluedark));color:#fff;font-size:22px}
+.ico.soft{background:linear-gradient(135deg,rgba(27,141,224,.15),rgba(92,197,36,.15));color:var(--bluedark)}
+.card h3{font-size:18px;margin:16px 0 8px}
+.card p{font-size:14px;color:rgba(22,38,58,.75);line-height:1.6}
+.mist{background:var(--mist)}
+/* product card */
+.pcard{border:1px solid var(--line);border-radius:20px;overflow:hidden;background:#fff;box-shadow:0 4px 24px -8px rgba(13,27,42,.1)}
+.pcard .img{aspect-ratio:16/10;background:linear-gradient(135deg,var(--ink),var(--ink2));position:relative}
+.pcard .tag{position:absolute;left:16px;top:16px;background:rgba(255,255,255,.96);color:var(--bluedark);font-weight:700;font-size:12px;padding:6px 12px;border-radius:999px}
+.pcard .body{padding:24px}
+.pcard h3{font-size:21px}
+.pcard ul{list-style:none;margin:16px 0}
+.pcard li{display:flex;gap:8px;font-size:14px;color:var(--ink2);margin:8px 0}
+.pcard li b{color:var(--green)}
+.pcard .foot{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line);padding-top:16px;margin-top:4px}
+/* calculator demo */
+.calc{background:var(--ink);border-radius:24px;padding:32px;color:#fff;margin-top:40px}
+.calc h3{color:#fff;font-size:22px}
+.calc-row{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:20px}
+@media(max-width:880px){.calc-row{grid-template-columns:1fr 1fr}}
+.calc label{display:block;font-size:12px;color:#9fb3c8;margin-bottom:6px}
+.calc input,.calc select{width:100%;border-radius:12px;border:1px solid rgba(255,255,255,.15);background:rgba(255,255,255,.06);color:#fff;padding:11px 12px;font-size:14px}
+.calc .out{display:flex;flex-wrap:wrap;gap:10px 28px;margin-top:22px;padding-top:20px;border-top:1px solid rgba(255,255,255,.15);align-items:center}
+.calc .out .big{margin-left:auto;font-size:26px;font-weight:800;color:var(--green);font-family:Sora}
+.pill{background:rgba(27,141,224,.25);color:#cfe6fb;font-size:12px;font-weight:600;padding:4px 10px;border-radius:999px}
+.pill.g{background:rgba(92,197,36,.22);color:#d6f5c3}
+/* cta band */
+.band{border-radius:32px;padding:64px 32px;text-align:center;color:#fff;background:radial-gradient(900px 400px at 70% 0%,rgba(27,141,224,.3),transparent 60%),radial-gradient(700px 500px at 10% 100%,rgba(92,197,36,.2),transparent 55%),var(--ink)}
+.band h2{color:#fff;font-size:36px;max-width:560px;margin:0 auto}
+.band p{color:#cbd5e1;font-size:18px;max-width:520px;margin:14px auto 0}
+/* footer */
+footer{background:var(--ink);color:#cbd5e1;margin-top:40px}
+.fgrid{display:grid;grid-template-columns:2fr 1fr 1fr 1.4fr;gap:36px;padding:64px 0}
+@media(max-width:880px){.fgrid{grid-template-columns:1fr 1fr}}
+footer h4{color:#fff;font-size:13px;text-transform:uppercase;letter-spacing:.06em;margin-bottom:16px}
+footer a,footer li{color:#94a3b8;font-size:14px;line-height:2}
+footer a:hover{color:var(--green)}
+.fbar{border-top:1px solid rgba(255,255,255,.1);padding:18px 0;font-size:12px;color:#64748b;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+.note{background:#fffbe6;border:1px solid #fde68a;color:#92670c;border-radius:14px;padding:14px 18px;font-size:14px;margin:20px 0}
+</style>
+</head>
+<body>
+
+<div class="note wrap" style="margin-top:16px;border-radius:14px">
+  👀 Dette er en <b>statisk forhåndsvisning</b> af designet (forsiden). Den rigtige platform indeholder også admin-panel, database, PDF og e-mail. Prisberegneren nedenfor er fuldt funktionel — prøv den!
+</div>
+
+<header>
+  <div class="wrap nav">
+    <div class="logo">MYGGE<span class="g">STOP</span></div>
+    <nav class="menu">
+      <a class="active" href="#">Forside</a><a href="#produkter">Produkter</a><a href="#">Galleri</a>
+      <a href="#">Videoer</a><a href="#hvorfor">Hvorfor os</a><a href="#">Kontakt</a>
+    </nav>
+    <button class="btn btn-primary">Bestil nu</button>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow">Specialfremstillet i Danmark</span>
+      <h1>Myggenet efter mål — hold insekter ude, luk komforten ind</h1>
+      <p class="sub">Myggestop leverer specialfremstillede myggenet til vinduer og døre i hele Danmark. Bestil online efter dine egne mål — vi står for resten.</p>
+      <div class="cta-row">
+        <button class="btn btn-primary">Bestil nu</button>
+        <button class="btn btn-ghost">Se produkter</button>
+      </div>
+      <ul class="usps">
+        <li><span class="tick">✓</span> Specialmål</li>
+        <li><span class="tick">✓</span> Levering i hele Danmark</li>
+        <li><span class="tick">✓</span> Montering i København og omegn</li>
+        <li><span class="tick">✓</span> Dansk kundeservice</li>
+      </ul>
+    </div>
+    <div class="hero-art">
+      <div class="frame">
+        <svg viewBox="0 0 400 300" width="100%" height="100%">
+          <defs><pattern id="net" width="14" height="14" patternUnits="userSpaceOnUse"><path d="M14 0H0V14" fill="none" stroke="rgba(255,255,255,.12)" stroke-width="1"/></pattern>
+          <linearGradient id="fr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3aa9f0"/><stop offset="1" stop-color="#0f5fa6"/></linearGradient></defs>
+          <rect width="400" height="300" fill="url(#net)"/>
+          <rect x="70" y="55" width="260" height="190" rx="10" fill="none" stroke="url(#fr)" stroke-width="10"/>
+          <rect x="86" y="71" width="228" height="158" fill="url(#net)" opacity=".6"/>
+          <circle cx="320" cy="70" r="16" fill="#5cc524"/><circle cx="345" cy="100" r="9" fill="#7ed957"/>
+        </svg>
+        <div class="badge"><small>Specialmål</small><b>Op til 2500 mm bredde</b></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="center"><span class="eyebrow">Hvorfor myggenet?</span><h2 class="title">Sov roligt — uden myggesummen og insekter</h2><p class="lead">Et myggenet fra Myggestop giver dig friske, insektfrie rum hele året. Vinduer og døre kan stå åbne uden at lukke myg, fluer og insekter ind.</p></div>
+    <div class="grid3">
+      <div class="card"><div class="ico">🛡️</div><h3>Beskyttelse mod insekter</h3><p>Hold myg, fluer, hvepse og andre insekter ude — åbne vinduer uden bekymring.</p></div>
+      <div class="card"><div class="ico">🍃</div><h3>Bedre komfort</h3><p>Frisk luft og naturligt lys hele året, uden generende insekter i hjemmet.</p></div>
+      <div class="card"><div class="ico">📐</div><h3>Specialfremstillet</h3><p>Hvert net laves efter dine præcise mål for perfekt pasform.</p></div>
+      <div class="card"><div class="ico">🔧</div><h3>Nem montering</h3><p>Enkle løsninger du selv kan sætte op — eller lad os montere i København.</p></div>
+      <div class="card"><div class="ico">🚚</div><h3>Hurtig levering</h3><p>Vi producerer og sender hurtigt til hele Danmark.</p></div>
+      <div class="card"><div class="ico">💬</div><h3>Dansk kundeservice</h3><p>Personlig rådgivning og support på dansk fra start til slut.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section mist" id="produkter">
+  <div class="wrap">
+    <span class="eyebrow">Produkter</span><h2 class="title">Vælg din løsning</h2>
+    <div class="grid2">
+      <div class="pcard">
+        <div class="img"><div class="tag">fra 500 kr. / m²</div>
+          <svg viewBox="0 0 400 250" width="100%" height="100%"><defs><pattern id="p1" width="12" height="12" patternUnits="userSpaceOnUse"><path d="M12 0H0V12" fill="none" stroke="rgba(255,255,255,.13)" stroke-width="1"/></pattern></defs><rect width="400" height="250" fill="url(#p1)"/><rect x="60" y="40" width="280" height="170" rx="8" fill="none" stroke="#3aa9f0" stroke-width="8"/></svg>
+        </div>
+        <div class="body"><h3>Standard Myggenet</h3><p style="color:rgba(22,38,58,.75);font-size:14px;margin-top:8px">Specialfremstillet rammenet til vinduer og døre.</p>
+          <ul><li><b>✓</b> Robust aluminiumsramme</li><li><b>✓</b> Finmasket fiberglasnet</li><li><b>✓</b> Specialmål op til 2500 mm</li><li><b>✓</b> Nem montering uden værktøj</li></ul>
+          <div class="foot"><small style="color:rgba(22,38,58,.6)">Max bredde 2500 mm</small><button class="btn btn-primary" style="padding:9px 20px">Bestil</button></div>
+        </div>
+      </div>
+      <div class="pcard">
+        <div class="img"><div class="tag">fra 400 kr. / m²</div>
+          <svg viewBox="0 0 400 250" width="100%" height="100%"><rect width="400" height="250" fill="url(#p1)"/><rect x="90" y="40" width="220" height="170" rx="8" fill="none" stroke="#5cc524" stroke-width="8"/></svg>
+        </div>
+        <div class="body"><h3>Plisségardin</h3><p style="color:rgba(22,38,58,.75);font-size:14px;margin-top:8px">Elegant foldedør / plissé til døre og store partier.</p>
+          <ul><li><b>✓</b> Elegant foldemekanisme</li><li><b>✓</b> Trin-frit bundprofil</li><li><b>✓</b> Specialmål op til 1200 mm</li><li><b>✓</b> Ideel til døre og partier</li></ul>
+          <div class="foot"><small style="color:rgba(22,38,58,.6)">Max bredde 1200 mm</small><button class="btn btn-primary" style="padding:9px 20px">Bestil</button></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- LIVE CALCULATOR -->
+    <div class="calc">
+      <h3>Prøv prisberegneren</h3>
+      <p style="color:#9fb3c8;font-size:14px;margin-top:6px">Indtast mål i mm. Arealet rundes kommercielt OP til nærmeste 0,5 m².</p>
+      <div class="calc-row">
+        <div><label>Produkt</label><select id="prod"><option value="500|1200">Standard Myggenet (500/m²)</option><option value="400|1200">Plisségardin (400/m²)</option></select></div>
+        <div><label>Bredde (mm)</label><input id="w" type="number" value="1500" inputmode="numeric"></div>
+        <div><label>Højde (mm)</label><input id="h" type="number" value="1200" inputmode="numeric"></div>
+        <div><label>Farve</label><select id="col"><option value="0">Hvid (standard)</option><option value="20">Antracit (+20/m²)</option></select></div>
+      </div>
+      <div class="out" id="out"></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="hvorfor">
+  <div class="wrap">
+    <div class="center"><span class="eyebrow">Hvorfor vælge Myggestop?</span><h2 class="title">Kvalitet, der gør en forskel</h2><p class="lead">Vi forener håndværk, holdbare materialer og personlig service.</p></div>
+    <div class="grid3">
+      <div class="card"><div class="ico soft">📐</div><h3>Specialmål</h3><p>Hvert net produceres præcist efter dine mål — perfekt pasform.</p></div>
+      <div class="card"><div class="ico soft">⭐</div><h3>Høj kvalitet</h3><p>Solide aluminiumsrammer og finmasket net, der holder år efter år.</p></div>
+      <div class="card"><div class="ico soft">💬</div><h3>Professionel rådgivning</h3><p>Vi hjælper dig med den rette løsning — venlig dansk kundeservice.</p></div>
+      <div class="card"><div class="ico soft">🚚</div><h3>Levering i hele Danmark</h3><p>Vi sender dine net direkte til døren, uanset hvor du bor.</p></div>
+      <div class="card"><div class="ico soft">📍</div><h3>Montering i København og omegn</h3><p>Ønsker du montering, klarer vores montører det hele.</p></div>
+      <div class="card"><div class="ico soft">🛡️</div><h3>Lang levetid</h3><p>Vejrbestandige materialer designet til mange års brug.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section"><div class="wrap"><div class="band">
+  <h2>Klar til en insektfri sommer?</h2>
+  <p>Udfyld bestillingen med dine mål, så vender vi tilbage med endelig pris, levering og evt. montering. Helt uforpligtende.</p>
+  <div style="margin-top:28px"><button class="btn btn-green">Anmod om tilbud</button></div>
+  <p style="font-size:13px;color:#94a3b8;margin-top:18px">Uforpligtende · Ingen online betaling · Vi vender tilbage med endelig pris</p>
+</div></div></section>
+
+<footer>
+  <div class="wrap fgrid">
+    <div><div class="logo" style="color:#fff">MYGGE<span class="g">STOP</span></div><p style="color:#94a3b8;font-size:14px;margin-top:14px;max-width:280px">Specialfremstillede myggenet til vinduer og døre. Levering i hele Danmark — montering i København og omegn.</p></div>
+    <div><h4>Navigation</h4><ul style="list-style:none"><li><a href="#">Produkter</a></li><li><a href="#">Bestil nu</a></li><li><a href="#">Galleri</a></li><li><a href="#">Videoer</a></li></ul></div>
+    <div><h4>Kontakt</h4><ul style="list-style:none"><li>+45 12 34 56 78</li><li>ferdalturan@gmail.com</li><li>2300 København S</li></ul></div>
+    <div><h4>Serviceområde</h4><p style="color:#94a3b8;font-size:14px">Vi leverer til hele Danmark. Montering tilbydes i København og omegn.</p><div style="margin-top:14px"><button class="btn btn-green">Anmod om tilbud</button></div></div>
+  </div>
+  <div class="wrap fbar"><span>© 2026 Myggestop. Alle rettigheder forbeholdes.</span><span>Myggenet · Insektnet · Fluenet · Myggedøre · Plisségardin</span></div>
+</footer>
+
+<script>
+function roundUpHalf(v){if(v<=0)return 0;return Math.ceil((v-1e-9)*2)/2;}
+function fmt(n){return new Intl.NumberFormat('da-DK',{minimumFractionDigits:0,maximumFractionDigits:2}).format(n)+' kr.';}
+function calc(){
+  var p=document.getElementById('prod').value.split('|');var price=+p[0],thr=+p[1];
+  var w=+document.getElementById('w').value||0,h=+document.getElementById('h').value||0;
+  var colSur=+document.getElementById('col').value;
+  var exact=(w/1000)*(h/1000);var area=roundUpHalf(exact);
+  var base=area*price;var colorAdd=area*colSur;var dbl=w>thr;var dblAdd=dbl?200:0;
+  var line=base+colorAdd+dblAdd;
+  var html='<span style="color:#9fb3c8">Areal: <b style="color:#fff">'+exact.toFixed(2).replace('.',',')+' m² → '+area.toString().replace('.',',')+' m²</b></span>';
+  if(dbl)html+='<span class="pill">Dobbeltdør +200 kr.</span>';
+  if(colorAdd>0)html+='<span class="pill g">Farvetillæg +'+fmt(colorAdd)+'</span>';
+  html+='<span class="big">'+fmt(line)+'</span>';
+  document.getElementById('out').innerHTML=html;
+}
+['prod','w','h','col'].forEach(function(id){document.getElementById(id).addEventListener('input',calc);});
+calc();
+</script>
+</body>
+</html>
